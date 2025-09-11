@@ -2191,6 +2191,32 @@ class MetadataBaseDatosContactoDTO(object):
             return self._metadata['nombres_de_columnas'][self.columna_id_externo]
         return None
 
+    @property
+    def columna_whatsapp(self):
+        try:
+            return self._metadata['col_whatsapp']
+        except KeyError:
+            return None
+
+    @columna_whatsapp.setter
+    def columna_whatsapp(self, columna_whatsapp):
+        """
+        Parametros:
+        - Un entero que indica la columna con campo whatsapp.
+        """
+        assert isinstance(columna_whatsapp, int), (
+            "'columna_whatsapp' debe ser int. "
+            "Se recibio: {0}"
+            "".format(type(columna_whatsapp))
+        )
+        self._metadata['col_whatsapp'] = columna_whatsapp
+
+    @property
+    def nombre_campo_whatsapp(self):
+        if self.columna_whatsapp is not None:
+            return self._metadata['nombres_de_columnas'][self.columna_whatsapp]
+        return None
+
     # ----
 
     @property
@@ -2742,6 +2768,7 @@ class Contacto(models.Model):
     objects = ContactoManager()
 
     telefono = models.CharField(max_length=128)
+    whatsapp = models.CharField(max_length=128, blank=True)
     datos = models.TextField()
     bd_contacto = models.ForeignKey(
         'BaseDatosContacto',
